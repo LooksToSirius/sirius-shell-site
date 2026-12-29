@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sirius Shell — a Hyprland shell with a real audio analyzer</title>
+<meta name="description" content="Sirius is a desktop shell for Hyprland, built with Quickshell: a professional audio analyzer in the bar (20 Hz–20 kHz spectrum, EBU R128 LUFS, true peak), a wallpaper-driven theme, one central menu, and Moon built in. Closed beta.">
+<meta name="theme-color" content="#0B0A10">
+<!-- canonical/og:url entram quando houver domínio real; não inventar URL.
+     og:image está relativo: trocar por URL absoluta ao publicar. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sirius Shell">
+<meta property="og:title" content="Sirius Shell — a Hyprland shell with a real audio analyzer">
+<meta property="og:description" content="A Hyprland shell with a professional audio analyzer in the bar, a theme dictated by your wallpaper, one central menu — and Moon built in. Closed beta.">
+<meta property="og:image" content="assets/og/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sirius Shell — a Hyprland shell with a real audio analyzer">
+<meta name="twitter:description" content="A Hyprland shell with a professional audio analyzer in the bar, a theme dictated by your wallpaper, one central menu — and Moon built in. Closed beta.">
+<meta name="twitter:image" content="assets/og/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sirius Shell","operatingSystem":"Linux (Arch Linux, Hyprland)","applicationCategory":"UtilitiesApplication","description":"Desktop shell for Hyprland built with Quickshell: professional audio analyzer in the bar, wallpaper-driven theme, one central menu, Moon built in. Closed beta.","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"LooksToSirius"},"inLanguage":["en","pt-BR","es","fr","de","ja","zh"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="capsule wordmark" href="#top" aria-label="Sirius Shell — back to top">Sirius <span>Shell</span></a>
+    <nav class="capsule nav-links" aria-label="Sections">
+      <a href="#analyzer">Analyzer</a><a href="#moon">Moon</a><a href="#menu">Menu</a><a href="#theme">Theme</a><a href="#docks">Docks</a><a href="#system">System</a>
+    </nav>
+    <div class="nav-right">
+      <a class="capsule status" href="#beta"><span class="dot" aria-hidden="true"></span>Closed beta</a>
+      <button class="capsule nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Sections" hidden>
+    <a href="#analyzer">Analyzer</a><a href="#moon">Moon</a><a href="#menu">Menu</a><a href="#theme">Theme</a><a href="#docks">Docks</a><a href="#system">System</a><a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO — cena de desktop -->
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero-texture" aria-hidden="true">
+    <source srcset="assets/img/hero-texture-1280.webp" type="image/webp">
+    <img src="assets/img/hero-texture-1280.jpg" alt="" width="1280" height="818" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap wide">
+    <figure class="hero-bar">
+      <picture>
+        <source srcset="assets/img/analyzer-bar-960.webp 960w, assets/img/analyzer-bar-1920.webp 1920w" sizes="(max-width:1440px) 100vw, 1440px" type="image/webp">
+        <img src="assets/img/analyzer-bar-1920.jpg" srcset="assets/img/analyzer-bar-960.jpg 960w, assets/img/analyzer-bar-1920.jpg 1920w" sizes="(max-width:1440px) 100vw, 1440px" width="1920" height="64" alt="Sirius top bar while music plays: workspace capsules on the left, a colorful spectrum analyzer in the center, status capsules on the right" fetchpriority="high" decoding="async">
+      </picture>
+    </figure>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="label">Hyprland · Quickshell · QML</p>
+        <!-- Frase de identidade: PROPOSTA, aguardando aprovação do autor (ver README) -->
+        <h1 id="hero-title">Measured,<br>not decorated.</h1>
+        <p class="lede">A desktop shell for Hyprland with a professional audio analyzer living in the bar, a theme dictated by your wallpaper, one central menu for everything — and Moon, an assistant built into the shell itself.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#beta">Closed beta — how it works</a>
+          <a class="btn btn-secondary" href="#analyzer">See it running</a>
+        </div>
+        <p class="micro">No public download yet. Sirius is in closed beta on real machines, and this page says so plainly.</p>
+        <p class="facts-line">GPL-3.0 · 7 languages · Arch + Hyprland</p>
+      </div>
+      <figure class="scene hero-scene">
+        <picture>
+          <source srcset="assets/img/central-menu-560.webp 560w, assets/img/central-menu-1056.webp 1056w" sizes="(max-width:960px) 92vw, 640px" type="image/webp">
+          <img src="assets/img/central-menu-1056.jpg" srcset="assets/img/central-menu-560.jpg 560w, assets/img/central-menu-1056.jpg 1056w" sizes="(max-width:960px) 92vw, 640px" width="1056" height="700" alt="Sirius central menu open over a dark purple wallpaper: quick toggles, volume, clock and weather in black translucent cards" fetchpriority="high" decoding="async">
+        </picture>
+        <figcaption class="caption-capsule">The real central menu and bar, on the wallpaper that generated this theme.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYZER -->
+<section class="section wrap wide reveal" id="analyzer" aria-labelledby="analyzer-title">
+  <div class="split split-head">
+    <div>
+      <p class="label">01 — Analyzer</p>
+      <h2 id="analyzer-title">Real measurement, in the bar.</h2>
+      <p class="lede">Not a visualizer pretending. Sirius measures your output the way a mastering engineer would: a spectrum from 20 Hz to 20 kHz, EBU R128 loudness and true peak computed by ffmpeg, phase correlation, RMS, momentary and integrated LUFS. Hover the spectrum and it tells you the frequency and the note. Eleven styles — and an honest mode with no makeup on the signal, where numbers only appear when they are real.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>20 Hz – 20 kHz</dt><dd>spectrum, hover for frequency and note</dd></div>
+      <div><dt>EBU R128</dt><dd>LUFS momentary, short-term and integrated</dd></div>
+      <div><dt>True peak</dt><dd>real dBTP, not sample peak</dd></div>
+      <div><dt>11 styles</dt><dd>spectrum, bars, waveform, spectrogram and more</dd></div>
+    </dl>
+  </div>
+  <figure class="analyzer-scene">
+    <picture>
+      <source srcset="assets/img/analyzer-bar-960.webp 960w, assets/img/analyzer-bar-1920.webp 1920w" sizes="(max-width:1440px) 100vw, 1440px" type="image/webp">
+      <img src="assets/img/analyzer-bar-1920.jpg" srcset="assets/img/analyzer-bar-960.jpg 960w, assets/img/analyzer-bar-1920.jpg 1920w" sizes="(max-width:1440px) 100vw, 1440px" width="1920" height="64" loading="lazy" decoding="async" alt="Sirius top bar: workspace capsules on the left, a colorful spectrum analyzer in the center, status capsules on the right">
+    </picture>
+    <picture class="lupa">
+      <source srcset="assets/img/analyzer-lupa-1020.webp" type="image/webp">
+      <img src="assets/img/analyzer-lupa-1020.jpg" width="1020" height="96" loading="lazy" decoding="async" alt="">
+    </picture>
+    <figcaption>The bar while music plays: workspaces on the left, the analyzer in the center, status on the right. Color follows the volume of each band. Detail: the analyzer capsule, enlarged from the same capture.</figcaption>
+  </figure>
+  <p class="honesty">If a value cannot be measured, Sirius shows nothing instead of inventing one. The LUFS and true-peak modules can be removed entirely if you would rather not see them.</p>
+</section>
+
+<!-- MOON -->
+<section class="section moon-band reveal" id="moon" aria-labelledby="moon-title">
+  <div class="wrap split moon-split">
+    <div>
+      <p class="label">02 — Moon</p>
+      <h2 id="moon-title"><svg class="moon-glyph" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Moon, built in.</h2>
+      <p class="lede">Moon is the assistant who lives in the shell — a panel of her own, one shortcut away. She answers through an asynchronous bridge, and the interface says so instead of pretending to type: you send, she works, the answer arrives. No fake instant chat.</p>
+      <ul class="moon-points">
+        <li>A panel of her own, one shortcut away</li>
+        <li>Asynchronous bridge, stated in the interface</li>
+        <li>Your own API or local command, if you prefer</li>
+      </ul>
+      <p>Prefer another model? Point Sirius at your own API or a local command — and the panel will tell you plainly that it is no longer Moon answering.</p>
+    </div>
+    <figure class="scene moon-scene">
+      <picture>
+        <source srcset="assets/img/moon-widget-344.webp 344w, assets/img/moon-widget-688.webp 688w" sizes="(max-width:960px) 92vw, 480px" type="image/webp">
+        <img src="assets/img/moon-widget-688.jpg" srcset="assets/img/moon-widget-344.jpg 344w, assets/img/moon-widget-688.jpg 688w" sizes="(max-width:960px) 92vw, 480px" width="688" height="196" loading="lazy" decoding="async" alt="Moon widget on the Sirius desktop">
+      </picture>
+      <figcaption>Moon on the desktop. The panel is one shortcut away; answers arrive through the async bridge.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- MENU — sem captura até recaptura limpa: a aba de áudio vazava conversa
+     borrada pela translucidez em toda a altura; texto editorial sustenta. -->
+<section class="section wrap reveal" id="menu" aria-labelledby="menu-title">
+  <div class="section-head">
+    <p class="label">03 — One menu</p>
+    <h2 id="menu-title">Everything in one place.</h2>
+    <p class="lede">Media, audio devices, network, Bluetooth, weather, calendar, clipboard, battery, privacy — and every setting — behind a single panel with one unified search across Menu and Settings. Type <code>border</code>, <code>capture</code> or <code>bluetooth</code> and land exactly where you meant. No second settings app, no config-file archaeology.</p>
+  </div>
+  <ul class="menu-list">
+    <li>Media</li><li>Audio</li><li>Network</li><li>Bluetooth</li><li>Weather</li><li>Calendar</li><li>Clipboard</li><li>Battery</li><li>Privacy</li><li>Settings</li>
+  </ul>
+  <p class="menu-note">Audio devices are real outputs and inputs, one click to switch. The panel closes only when you mean it: Esc, the close button, or a click outside. Everything in it is actually clickable — a toggle that does nothing is a bug, not a placeholder.</p>
+</section>
+
+<!-- THEME -->
+<section class="section wrap wide reveal" id="theme" aria-labelledby="theme-title">
+  <div class="section-head">
+    <p class="label">04 — Wallpaper is the theme</p>
+    <h2 id="theme-title">Your wallpaper dictates.</h2>
+    <p class="lede">Pick a wallpaper and the palette follows everywhere: the shell, window borders, Firefox, Chromium, Zen and Spotify. Sirius does not follow the system theme. Sirius is the theme — change the wallpaper and the whole desktop changes with it.</p>
+  </div>
+  <figure class="scene">
+    <picture>
+      <source srcset="assets/img/wallpicker-800.webp 800w, assets/img/wallpicker-1280.webp 1280w, assets/img/wallpicker-1920.webp 1920w" sizes="(max-width:1440px) 100vw, 1440px" type="image/webp">
+      <img src="assets/img/wallpicker-1920.jpg" srcset="assets/img/wallpicker-800.jpg 800w, assets/img/wallpicker-1280.jpg 1280w, assets/img/wallpicker-1920.jpg 1920w" sizes="(max-width:1440px) 100vw, 1440px" width="1920" height="500" loading="lazy" decoding="async" alt="Sirius wallpaper picker: vertical strips of wallpapers with the selected one expanded in the center">
+    </picture>
+    <figcaption>The strip picker on <kbd>Super</kbd>+<kbd>W</kbd>. The selected wallpaper expands; applying it re-themes the shell, borders and browsers.</figcaption>
+  </figure>
+  <div class="theme-row">
+    <p><kbd>Super</kbd>+<kbd>W</kbd> opens the strip picker: wallpapers stand side by side as vertical strips, the selected one expands and its neighbors compress. Enter applies — palette included.</p>
+    <ul class="swatches" aria-label="Site palette, derived from the current wallpaper">
+      <li><span style="--sw:#0B0A10"></span><code>#0B0A10</code></li>
+      <li><span style="--sw:#131218"></span><code>#131218</code></li>
+      <li><span style="--sw:#1C1B21"></span><code>#1C1B21</code></li>
+      <li><span style="--sw:#7B3FD4"></span><code>#7B3FD4</code></li>
+      <li><span style="--sw:#C9B8FF"></span><code>#C9B8FF</code></li>
+      <li><span style="--sw:#F4F1FF"></span><code>#F4F1FF</code></li>
+    </ul>
+    <ul class="app-chips" aria-label="What follows the wallpaper theme">
+      <li>Shell</li><li>Window borders</li><li>Firefox</li><li>Chromium</li><li>Zen</li><li>Spotify</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DOCKS -->
+<section class="section wrap wide reveal" id="docks" aria-labelledby="docks-title">
+  <div class="section-head">
+    <p class="label">05 — Docks</p>
+    <h2 id="docks-title">Five docks. One of them swallows the bar.</h2>
+    <p class="lede">Base is the fused one: bar and dock merge into a single surface at the bottom — workspaces, launcher, search, grouped apps, analyzer, status, tray and clock, nothing duplicated. Turn Base off and the top bar comes back exactly as it was.</p>
+    <p>Prefer a dock that stays a dock? Píer, Prisma, Véu and Sintonia are four more styles, and the dock can be disabled entirely. Switching styles is a setting, not a reinstall.</p>
+  </div>
+
+  <div class="dock-stage">
+    <figure class="dock-figure">
+      <picture>
+        <source srcset="assets/img/base-dock-960.webp 960w, assets/img/base-dock-1920.webp 1920w" sizes="(max-width:1440px) 100vw, 1440px" type="image/webp">
+        <img src="assets/img/base-dock-1920.jpg" srcset="assets/img/base-dock-960.jpg 960w, assets/img/base-dock-1920.jpg 1920w" sizes="(max-width:1440px) 100vw, 1440px" width="1920" height="68" loading="lazy" decoding="async" alt="Base dock fused at the bottom of the screen with analyzer, search, apps, status icons and clock">
+      </picture>
+      <figcaption><strong>Base</strong> — bar and dock fused into one bottom surface: analyzer, search, grouped apps, status and clock.</figcaption>
+    </figure>
+  </div>
+  <dl class="dock-list">
+    <div><dt>Base</dt><dd>Bar and dock fused into one bottom surface.</dd></div>
+    <div><dt>Píer</dt><dd>A separate dock style.</dd></div>
+    <div><dt>Prisma</dt><dd>A separate dock style.</dd></div>
+    <div><dt>Véu</dt><dd>A separate dock style.</dd></div>
+    <div><dt>Sintonia</dt><dd>A separate dock style.</dd></div>
+  </dl>
+</section>
+
+<!-- SYSTEM — sem captura até recaptura limpa: a telemetria vazava texto de
+     conversa borrado; nenhum crop contíguo salvava tiles + núcleos. -->
+<section class="section wrap reveal" id="system" aria-labelledby="system-title">
+  <div class="section-head">
+    <p class="label">06 — System</p>
+    <h2 id="system-title">Numbers you can trust.</h2>
+    <p class="lede">Complex telemetry, updating every second, and only while you are looking. When the hardware does not expose a value, Sirius says “unavailable” instead of inventing one.</p>
+  </div>
+  <div class="system-grid">
+    <div>
+      <h3>Telemetry</h3>
+      <p>CPU per core, memory, GPU and VRAM, network, disk, sensors and load — with sixty-second history, and unavailable values labeled as unavailable.</p>
+    </div>
+    <div>
+      <h3>A task manager, Windows-style.</h3>
+      <p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> opens a grouped task manager: apps and their processes together, searchable, sortable by CPU or memory, with end task, restart and open-executable-location actions. Critical processes are protected — Sirius will not let you kill the session out from under yourself.</p>
+    </div>
+    <div>
+      <h3>Capture, integrated.</h3>
+      <p>Fullscreen, region, active window, annotation and screen recording — built into the shell, with a recording indicator in the bar and a toast that shows the shot you just took. Print just works.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section class="section wrap reveal" id="details" aria-labelledby="details-title">
+  <div class="section-head">
+    <p class="label">07 — Details</p>
+    <h2 id="details-title">The rest of the shell.</h2>
+  </div>
+  <ul class="cards">
+    <li><h3>Seven languages</h3><p>English by default, plus Portuguese, Spanish, French, German, Japanese and Mandarin. Every new string is born in all seven.</p></li>
+    <li><h3>Welcome, first run</h3><p>An eight-step setup — language, appearance, bar, dock, terminal, keyboard, Moon and a summary — that applies as you go. Skip it, redo it, or ignore it; Sirius already works with the defaults.</p></li>
+    <li><h3>Black capsules, Lexend</h3><p>Floating black capsules, translucent panels, Lexend type. Transparency is yours to set — high, if that is your taste. It is ours.</p></li>
+    <li><h3>Keyboard-first</h3><p>Editable shortcuts for everything, workspaces 1–10 with live indication, and a launcher that opens real apps, a calculator and commands — nothing else pretending to be an app.</p></li>
+    <li><h3>Caffeine mode</h3><p>One toggle to keep the machine awake while something long is running.</p></li>
+    <li><h3>Honest by design</h3><p>No fake meters, no dead toggles, no silent failures. If something cannot be measured or done, the shell says so in plain language.</p></li>
+  </ul>
+</section>
+
+<!-- BETA -->
+<section class="section wrap reveal" id="beta" aria-labelledby="beta-title">
+  <div class="beta-panel">
+    <p class="label">08 — Beta</p>
+    <h2 id="beta-title">Closed beta, for now.</h2>
+    <p class="lede">Sirius is being prepared for a closed beta: a small group of invited testers on real machines, feedback through GitHub issues, and a public release only after their verdict. There is no public download yet, and this page will not pretend otherwise.</p>
+    <div class="beta-grid">
+      <div>
+        <h3>Requirements</h3>
+        <table class="req">
+          <tbody>
+            <tr><th scope="row">System</th><td>Arch Linux (or Arch-based)</td></tr>
+            <tr><th scope="row">Compositor</th><td>Hyprland</td></tr>
+            <tr><th scope="row">Shell</th><td>Quickshell 0.3.x</td></tr>
+            <tr><th scope="row">Audio &amp; theme</th><td>PipeWire, ffmpeg, cava, matugen</td></tr>
+          </tbody>
+        </table>
+        <h3>What beta means</h3>
+        <ul class="beta-list">
+          <li>Clean install tested outside the author's machine</li>
+          <li>Reversible installer, settings preserved</li>
+          <li>Known limits written down, not hidden</li>
+          <li>Multi-monitor is still a declared limitation</li>
+        </ul>
+      </div>
+      <div>
+        <div class="terminal">
+          <div class="terminal-head"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><p>install — when the beta opens</p></div>
+          <pre><code><span class="comment"># once the beta opens, on Arch + Hyprland:</span>
+git clone https://github.com/LooksToSirius/Sirius-Shell
+cd Sirius-Shell &amp;&amp; ./install.sh</code></pre>
+        </div>
+        <p class="micro">The repository is private during the closed beta. The commands above are the shape of the install, not a live download.</p>
+        <a class="btn btn-secondary" href="#analyzer">See it running</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section wrap reveal" id="faq" aria-labelledby="faq-title">
+  <div class="section-head">
+    <p class="label">09 — FAQ</p>
+    <h2 id="faq-title">Straight answers.</h2>
+  </div>
+  <div class="faq">
+    <details open><summary>Can I download Sirius today?</summary><p>No. Sirius is in closed beta with invited testers, and the repository is private until the beta verdict. When that changes, this page changes first.</p></details>
+    <details><summary>What do I need to run it?</summary><p>Arch Linux (or Arch-based), Hyprland and Quickshell 0.3.x, with PipeWire, ffmpeg, cava and matugen. Sirius is a shell for Hyprland, not a standalone desktop.</p></details>
+    <details><summary>Is the analyzer a real measurement or an effect?</summary><p>Real. The spectrum covers 20 Hz to 20 kHz, and LUFS (EBU R128) and true peak are computed by ffmpeg. Values that cannot be measured are not shown.</p></details>
+    <details><summary>Is Moon an instant chat?</summary><p>No, and the interface does not pretend otherwise. Moon answers through an asynchronous bridge: you send, she works, the answer arrives. You can also point the panel at your own API or a local command — then it says plainly that it is no longer Moon answering.</p></details>
+    <details><summary>Which apps follow the wallpaper theme?</summary><p>The shell itself, window borders, Firefox, Chromium, Zen and Spotify. Other apps keep their own themes; Sirius does not claim otherwise.</p></details>
+    <details><summary>What language does it start in?</summary><p>English. Portuguese, Spanish, French, German, Japanese and Mandarin are built in, and every new string ships in all seven.</p></details>
+    <details><summary>Is it open source?</summary><p>Yes — GPL-3.0. The source opens with the public release; during the closed beta the repository stays private.</p></details>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section class="section wrap reveal" id="author" aria-labelledby="author-title">
+  <p class="label">10 — Author</p>
+  <h2 id="author-title">Made by someone who uses it.</h2>
+  <p class="author-name">LooksToSirius</p>
+  <p class="lede">Sirius is designed and directed by a musician and writer who wanted a shell that measures audio properly and does not lie about numbers. It runs daily on his own machine — that is the test bench, and the standard.</p>
+  <p>Free and open source under the GPL-3.0 license. Source: <code>github.com/LooksToSirius/Sirius-Shell</code> (private during closed beta).</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p class="wordmark footer-mark">Sirius <span>Shell</span></p>
+    <nav aria-label="Footer">
+      <a href="#analyzer">Analyzer</a><a href="#beta">Beta</a><a href="#faq">FAQ</a>
+    </nav>
+    <p class="footer-line">GPL-3.0 · Closed beta</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

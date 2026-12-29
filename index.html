@@ -6,6 +6,8 @@
 <title>Sirius Shell — a Hyprland shell with a real audio analyzer</title>
 <meta name="description" content="Sirius is a Hyprland shell built with Quickshell: a professional audio analyzer in the bar (20 Hz–20 kHz, EBU R128 LUFS, true peak), a wallpaper-driven theme, one central menu, and Moon built in. Closed beta.">
 <meta name="theme-color" content="#0B0A10">
+<meta name="author" content="LooksToSirius">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://lookstosirius.github.io/sirius-shell-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sirius Shell">
@@ -26,7 +28,7 @@
 <link rel="stylesheet" href="css/main.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sirius Shell","operatingSystem":"Linux (Arch Linux, Hyprland)","applicationCategory":"UtilitiesApplication","description":"Hyprland shell built with Quickshell: professional audio analyzer in the bar, wallpaper-driven theme, one central menu, Moon built in. Closed beta.","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"LooksToSirius"},"inLanguage":["en","pt-BR","es","fr","de","ja","zh"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sirius Shell","operatingSystem":"Linux (Arch Linux, Hyprland)","applicationCategory":"UtilitiesApplication","description":"Hyprland shell built with Quickshell: professional audio analyzer in the bar, wallpaper-driven theme, one central menu, Moon built in. Closed beta.","url":"https://lookstosirius.github.io/sirius-shell-site/","image":"https://lookstosirius.github.io/sirius-shell-site/assets/og/og.jpg","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"LooksToSirius"},"inLanguage":["en","pt-BR","es","fr","de","ja","zh"]}
 </script>
 </head>
 <body>
@@ -34,7 +36,7 @@
 
 <header class="nav" id="top">
   <div class="nav-inner">
-    <a class="capsule wordmark" href="#top" aria-label="Sirius Shell — back to top"><img class="brand-mark" src="assets/favicon.svg" alt="" width="28" height="28">irius <span>Shell</span></a>
+    <a class="capsule wordmark" href="#top" aria-label="Sirius Shell — back to top"><img class="brand-mark" src="assets/favicon.svg" alt="" width="19" height="28">irius <span>Shell</span></a>
     <nav class="capsule nav-links" aria-label="Sections">
       <a href="#analyzer">Analyzer</a><a href="#moon">Moon</a><a href="#menu">Menu</a><a href="#theme">Theme</a><a href="#docks">Docks</a><a href="#system">System</a>
     </nav>
@@ -55,13 +57,13 @@
 <section class="hero" aria-labelledby="hero-title">
   <picture class="hero-texture" aria-hidden="true">
     <source srcset="assets/img/hero-texture-1280.webp" type="image/webp">
-    <img src="assets/img/hero-texture-1280.jpg" alt="" width="1280" height="818" fetchpriority="high" decoding="async">
+    <img src="assets/img/hero-texture-1280.jpg" alt="" width="1280" height="818" fetchpriority="low" decoding="async">
   </picture>
   <div class="wrap wide">
     <figure class="hero-bar">
       <picture>
-        <source srcset="assets/img/analyzer-bar-960.webp 960w, assets/img/analyzer-bar-1920.webp 1920w" sizes="(max-width:1440px) 100vw, 1440px" type="image/webp">
-        <img src="assets/img/analyzer-bar-1920.jpg" srcset="assets/img/analyzer-bar-960.jpg 960w, assets/img/analyzer-bar-1920.jpg 1920w" sizes="(max-width:1440px) 100vw, 1440px" width="1920" height="64" alt="Sirius top bar while music plays: workspaces on the left, spectrum analyzer in the center, status and clock on the right" fetchpriority="high" decoding="async">
+        <source srcset="assets/img/analyzer-bar-en-960.webp 960w, assets/img/analyzer-bar-en-1920.webp 1920w" sizes="(max-width:1440px) 100vw, 1440px" type="image/webp">
+        <img src="assets/img/analyzer-bar-en-1920.jpg" srcset="assets/img/analyzer-bar-en-960.jpg 960w, assets/img/analyzer-bar-en-1920.jpg 1920w" sizes="(max-width:1440px) 100vw, 1440px" width="1920" height="64" alt="Sirius top bar while music plays: workspaces on the left, spectrum analyzer in the center, status and clock on the right" fetchpriority="high" decoding="async">
       </picture>
     </figure>
     <div class="hero-grid">
@@ -79,19 +81,19 @@
       </div>
       <figure class="scene hero-scene">
         <picture>
-          <source srcset="assets/img/central-menu-560.webp 560w, assets/img/central-menu-1056.webp 1056w" sizes="(max-width:960px) 92vw, 640px" type="image/webp">
-          <img src="assets/img/central-menu-1056.jpg" srcset="assets/img/central-menu-560.jpg 560w, assets/img/central-menu-1056.jpg 1056w" sizes="(max-width:960px) 92vw, 640px" width="1056" height="700" alt="Sirius central menu open over a dark purple wallpaper" fetchpriority="high" decoding="async">
+          <source srcset="assets/img/central-menu-en-560.webp 560w, assets/img/central-menu-en.webp 1080w" sizes="(max-width:960px) 92vw, 640px" type="image/webp">
+          <img src="assets/img/central-menu-en.jpg" srcset="assets/img/central-menu-en-560.jpg 560w, assets/img/central-menu-en.jpg 1080w" sizes="(max-width:960px) 92vw, 640px" width="1080" height="845" alt="Sirius central menu open in English" fetchpriority="high" decoding="async">
         </picture>
         <figcaption>The central menu, on the wallpaper that generated this theme.</figcaption>
       </figure>
     </div>
     <figure class="video-scene" id="analyzer-video">
-      <video controls muted loop playsinline preload="none" poster="assets/img/analyzer-poster.jpg" width="1920" height="1080" aria-label="Sirius analyzer running while music plays, LUFS and true peak changing, hover showing frequency and note">
+      <video controls muted loop playsinline preload="none" poster="assets/img/analyzer-poster.jpg" width="1920" height="920" aria-label="Video: Sirius analyzer in the top bar while music plays, spectrum, LUFS and true-peak readouts changing">
         <source src="assets/video/analyzer.webm" type="video/webm">
         <source src="assets/video/analyzer.mp4" type="video/mp4">
-        <img src="assets/img/analyzer-poster.jpg" alt="Sirius analyzer with LUFS and true-peak readouts" width="1920" height="1080" loading="lazy">
+        <img src="assets/img/analyzer-poster.jpg" alt="Sirius analyzer with LUFS and true-peak readouts" width="1920" height="920" loading="lazy">
       </video>
-      <figcaption>Running, not rendered: spectrum, LUFS and true peak changing with the music; hover reads frequency and note.</figcaption>
+      <figcaption>Recorded on a real machine: spectrum, LUFS and true peak changing with the music.</figcaption>
     </figure>
   </div>
 </section>
@@ -107,7 +109,7 @@
       <div><dt>20 Hz – 20 kHz</dt><dd>hover: frequency + note</dd></div>
       <div><dt>EBU R128</dt><dd>momentary, short-term, integrated</dd></div>
       <div><dt>True peak</dt><dd>real dBTP, not sample peak</dd></div>
-      <div><dt>11 styles</dt><dd>and more</dd></div>
+      <div><dt>11 styles</dt><dd>modules you can remove</dd></div>
     </dl>
   </div>
   <p class="honesty">If a value cannot be measured, Sirius shows nothing instead of inventing one.</p>
@@ -120,9 +122,9 @@
       <h2 id="moon-title"><svg class="moon-glyph" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Moon, built in.</h2>
       <p class="lede">One shortcut away. Moon answers through an asynchronous bridge — not instant chat, and no instant API is configured by default.</p>
       <dl class="moon-facts">
-        <div><dt>Model</dt><dd>The author's assistant via the bridge; none embedded, no instant API by default.</dd></div>
+        <div><dt>Model</dt><dd>The author's assistant, reached through the bridge. No model is embedded and no instant API is configured by default.</dd></div>
         <div><dt>What leaves your machine</dt><dd>Only what you send, to your configured endpoint. Nothing in the background.</dd></div>
-        <div><dt>Cost</dt><dd>Shell is free (GPL-3.0). Your API costs your provider's price; a local command costs nothing.</dd></div>
+        <div><dt>Cost</dt><dd>The shell is free under GPL-3.0. If you configure an API, you pay your provider; a local command has no API cost.</dd></div>
       </dl>
     </div>
     <figure class="scene moon-scene">
@@ -201,7 +203,7 @@
   </div>
   <div class="system-grid">
     <div><h3>Task manager</h3><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>: grouped, searchable, sortable; critical processes protected.</p></div>
-    <div><h3>Capture</h3><p>Fullscreen, region, window, annotation, recording. Print works.</p></div>
+    <div><h3>Capture</h3><p>Fullscreen, region and window screenshots, annotation, and screen recording — starting with the Print key.</p></div>
     <div><h3>Keyboard-first</h3><p>Editable shortcuts, workspaces 1–10, launcher for apps and commands.</p></div>
   </div>
   <figure class="scene capture-scene">
@@ -231,18 +233,18 @@
       <div>
         <h3>What beta means</h3>
         <ul class="beta-list">
-          <li>Clean install tested elsewhere</li>
+          <li>Clean install tested outside the author's machine</li>
           <li>Reversible installer, settings preserved</li>
-          <li>Limits written down; multi-monitor is one</li>
+          <li>Known limits documented, including multi-monitor support</li>
         </ul>
-        <form class="invite-form" action="https://github.com/LooksToSirius/sirius-shell-site/issues/new" method="get">
+        <form class="invite-form" action="https://github.com/LooksToSirius/sirius-shell-site/issues/new" method="get" target="_blank" rel="noopener">
           <input type="hidden" name="title" value="Beta invite request">
           <input type="hidden" name="body" id="invite-body" value="">
-          <label>Distro and Hyprland version<input data-label="Distro/Hyprland" required placeholder="Arch, Hyprland 0.5x"></label>
-          <label>GPU and monitors<input data-label="GPU/monitors" placeholder="GPU, 1× 1080p"></label>
-          <label>What would you test?<textarea data-label="Would test" rows="3" placeholder="Analyzer, docks, daily driving…"></textarea></label>
-          <button class="btn btn-primary" type="submit">Request a beta invite</button>
-          <p class="micro">This opens a pre-filled GitHub issue — that issue list is the whole waitlist.</p>
+          <label for="invite-distro">Distro and Hyprland version</label><input id="invite-distro" name="distro" data-label="Distro/Hyprland" required maxlength="120" autocomplete="off" placeholder="Arch Linux, Hyprland 0.57">
+          <label for="invite-gpu">GPU and monitors</label><input id="invite-gpu" name="gpu" data-label="GPU/monitors" maxlength="120" autocomplete="off" placeholder="AMD GPU, one 1080p monitor">
+          <label for="invite-test">What would you test?</label><textarea id="invite-test" name="test" data-label="Would test" rows="3" maxlength="600" placeholder="Analyzer, docks, daily use…"></textarea>
+          <button class="btn btn-primary" type="submit" aria-describedby="invite-note">Request a beta invite</button>
+          <p class="micro" id="invite-note">This opens a pre-filled GitHub issue — that issue list is the whole waitlist.</p>
         </form>
       </div>
     </div>
@@ -276,7 +278,7 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p class="wordmark footer-mark"><img class="brand-mark" src="assets/favicon.svg" alt="" width="24" height="24">irius <span>Shell</span></p>
+    <p class="wordmark footer-mark"><img class="brand-mark" src="assets/favicon.svg" alt="" width="16" height="24">irius <span>Shell</span></p>
     <nav aria-label="Footer"><a href="#analyzer">Analyzer</a><a href="#beta">Beta</a><a href="#faq">FAQ</a></nav>
     <p class="footer-signature">Measured, not decorated.</p>
     <p class="footer-line">GPL-3.0 · Closed beta</p>

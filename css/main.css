@@ -276,3 +276,5 @@ img,video{max-width:100%;height:auto}
   .hero-bar{margin-bottom:32px}
   h1{font-size:40px}
 }
+.compat th{white-space:normal;min-width:132px}
+.compat code{overflow-wrap:anywhere}

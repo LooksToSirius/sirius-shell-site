@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="css/main.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sirius Shell","operatingSystem":"Linux (Arch Linux, Hyprland)","applicationCategory":"UtilitiesApplication","description":"Hyprland shell built with Quickshell: professional audio analyzer in the bar, wallpaper-driven theme, one central menu, Moon built in. Closed beta.","url":"https://lookstosirius.github.io/sirius-shell-site/","image":"https://lookstosirius.github.io/sirius-shell-site/assets/og/og.jpg","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"LooksToSirius"},"inLanguage":["en","pt-BR","es","fr","de","ja","zh"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sirius Shell","operatingSystem":"Linux (Arch Linux, CachyOS, Fedora; Hyprland)","applicationCategory":"UtilitiesApplication","description":"Hyprland shell built with Quickshell: professional audio analyzer in the bar, wallpaper-driven theme, one central menu, Moon built in. Closed beta.","url":"https://lookstosirius.github.io/sirius-shell-site/","image":"https://lookstosirius.github.io/sirius-shell-site/assets/og/og.jpg","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Person","name":"LooksToSirius"},"inLanguage":["en","pt-BR","es","fr","de","ja","zh"]}
 </script>
 </head>
 <body>
@@ -223,10 +223,15 @@
       <div>
         <h3>Requirements</h3>
         <table class="req"><tbody>
-          <tr><th scope="row">System</th><td>Arch Linux (or Arch-based)</td></tr>
           <tr><th scope="row">Compositor</th><td>Hyprland</td></tr>
           <tr><th scope="row">Shell</th><td>Quickshell 0.3.x</td></tr>
           <tr><th scope="row">Audio &amp; theme</th><td>PipeWire, ffmpeg, cava, matugen</td></tr>
+        </tbody></table>
+        <h3>Distro compatibility</h3>
+        <table class="req compat"><tbody>
+          <tr><th scope="row">Runs (tested)</th><td>Arch Linux, CachyOS; Fedora via COPR (<code>nett00n/hyprland</code> + <code>errornointernet/quickshell</code>)</td></tr>
+          <tr><th scope="row">Expected, untested</th><td>Rolling releases with current Hyprland, Quickshell and matugen packages: EndeavourOS, Manjaro, openSUSE Tumbleweed, Void Linux</td></tr>
+          <tr><th scope="row">Doesn't run</th><td>Debian, Ubuntu, Zorin OS — no Hyprland, Quickshell or matugen in their repositories</td></tr>
         </tbody></table>
       </div>
       <div>
@@ -257,7 +262,7 @@
   </div>
   <div class="faq">
     <details open><summary>Can I download Sirius today?</summary><p>No. Request an invite above.</p></details>
-    <details><summary>What do I need to run it?</summary><p>Arch (or Arch-based), Hyprland, Quickshell 0.3.x, PipeWire, ffmpeg, cava and matugen.</p></details>
+    <details><summary>What do I need to run it?</summary><p>Hyprland, Quickshell 0.3.x, PipeWire, ffmpeg, cava and matugen. Tested on Arch Linux, CachyOS and Fedora (via COPR); other rolling releases are expected to work but untested. Debian, Ubuntu and Zorin OS don't package the core pieces, so Sirius doesn't run there.</p></details>
     <details><summary>Is the analyzer a real measurement?</summary><p>Yes: 20 Hz–20 kHz spectrum; LUFS (EBU R128) and true peak computed by ffmpeg.</p></details>
     <details><summary>Which languages?</summary><p>English, Portuguese, Spanish, French, German, Japanese, Mandarin.</p></details>
     <details><summary>First run?</summary><p>Eight-step welcome, or skip it; defaults work.</p></details>

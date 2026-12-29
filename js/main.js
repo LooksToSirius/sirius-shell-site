@@ -53,3 +53,19 @@ if (reduced || !('IntersectionObserver' in window)) {
   items.forEach((el) => io.observe(el));
   setTimeout(() => items.forEach((el) => el.classList.add('in')), 1800); // rede de segurança
 }
+
+// Vídeo do analisador: só busca metadados perto da viewport; poster sustenta antes.
+const video = document.querySelector('.video-scene video');
+if (video && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
+  const vio = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { video.preload = 'metadata'; if (!reduced) video.play().catch(() => {}); }
+  }, { rootMargin: '400px' });
+  vio.observe(video);
+}
+
+// Convite beta: monta o body da issue a partir dos campos.
+const invite = document.querySelector('.invite-form');
+if (invite) invite.addEventListener('submit', () => {
+  const lines = [...invite.querySelectorAll('[data-label]')].map((f) => `**${f.dataset.label}:** ${f.value.trim()}`);
+  document.getElementById('invite-body').value = lines.join('\n\n');
+});

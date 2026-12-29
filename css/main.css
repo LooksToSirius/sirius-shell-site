@@ -147,7 +147,6 @@ section[id]{scroll-margin-top:96px}
 .faq details[open] summary::after{content:"×"}
 .faq p{padding-bottom:20px;margin:0}
 
-.author-name{color:var(--ink);font-size:20px;font-weight:600;margin:24px 0 8px}
 .footer{border-top:1px solid var(--line);padding:48px 0;margin-top:80px}
 .footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px}
 .footer-mark{font-size:22px;font-weight:600;color:var(--ink);margin:0}
@@ -220,8 +219,6 @@ img,video{max-width:100%;height:auto}
 }
 
 .signature{color:var(--accent);font-size:clamp(20px,2.4vw,28px);font-weight:600;margin:18px 0 0}
-.author-line{color:var(--ink-2);margin-top:20px;max-width:58ch}
-.author-line strong{color:var(--ink)}
 .video-scene{margin:64px 0 0}
 .video-scene video{width:100%;height:auto;aspect-ratio:16/9;background:var(--bg-deep);
   border:1px solid var(--line-strong);border-radius:24px;box-shadow:var(--scene-shadow)}
@@ -271,7 +268,6 @@ img,video{max-width:100%;height:auto}
 .btn:active{transform:translateY(0)}
 .nav-links a{transition:background .16s var(--ease),color .16s var(--ease)}
 .faq summary:hover{color:var(--accent-strong)}
-#author .lede{margin-top:12px}
 @media(max-width:480px){
   .nav{gap:8px;padding-inline:12px}
   .wordmark{font-size:17px;padding:0 14px}

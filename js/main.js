@@ -1,4 +1,4 @@
-// Nav mobile, scrollspy e reveal. Sem JS a página continua completa.
+// Mobile navigation, scrollspy and reveal. The page is complete without JavaScript.
 const toggle = document.querySelector('.nav-toggle');
 const menu = document.getElementById('mobile-menu');
 
@@ -39,7 +39,7 @@ if ('IntersectionObserver' in window && links.length) {
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 }
 
-// Reveal discreto; reduced-motion e falta de IO mostram tudo de imediato.
+// Reveal is progressive enhancement only; content is visible by default.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const items = document.querySelectorAll('.reveal');
 if (reduced || !('IntersectionObserver' in window)) {
@@ -51,21 +51,31 @@ if (reduced || !('IntersectionObserver' in window)) {
     }
   }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
   items.forEach((el) => io.observe(el));
-  setTimeout(() => items.forEach((el) => el.classList.add('in')), 1800); // rede de segurança
+  setTimeout(() => items.forEach((el) => el.classList.add('in')), 1800);
 }
 
-// Vídeo do analisador: só busca metadados perto da viewport; poster sustenta antes.
+// Load and play the analyzer video only near the viewport; pause it off-screen.
 const video = document.querySelector('.video-scene video');
 if (video && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
   const vio = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { video.preload = 'metadata'; if (!reduced) video.play().catch(() => {}); }
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        video.preload = 'metadata';
+        if (!reduced) video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.pause();
+      }
+    }
   }, { rootMargin: '400px' });
   vio.observe(video);
 }
 
-// Convite beta: monta o body da issue a partir dos campos.
+// Build the beta-invite issue body from the form fields.
 const invite = document.querySelector('.invite-form');
 if (invite) invite.addEventListener('submit', () => {
-  const lines = [...invite.querySelectorAll('[data-label]')].map((f) => `**${f.dataset.label}:** ${f.value.trim()}`);
-  document.getElementById('invite-body').value = lines.join('\n\n');
+  const lines = [...invite.querySelectorAll('[data-label]')]
+    .filter((f) => f.value.trim())
+    .map((f) => `**${f.dataset.label}:** ${f.value.trim()}`);
+  const body = document.getElementById('invite-body');
+  if (body) body.value = lines.join('\n\n');
 });

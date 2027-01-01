@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sirius Shell: a Hyprland shell with a real audio analyzer</title>
-<meta name="description" content="Sirius is a Hyprland shell built with Quickshell: a professional audio analyzer in the bar (20 Hz–20 kHz, EBU R128 LUFS, true peak), a wallpaper-driven theme, one central menu. Free and complete, GPL-3.0.">
-<meta name="theme-color" content="#0B0A10">
+<meta name="description" content="Sirius is a Hyprland shell built with Quickshell: a professional audio analyzer in the bar (20 Hz to 20 kHz, EBU R128 LUFS, true peak), a wallpaper-driven theme, one central menu. Free and complete, GPL-3.0.">
+<meta name="theme-color" content="#12030D">
 <meta name="author" content="LooksToSirius">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://lookstosirius.github.io/sirius-shell-site/">
@@ -56,16 +56,9 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <picture class="hero-texture" aria-hidden="true">
-    <source srcset="assets/img/hero-texture-1280.webp" type="image/webp">
-    <img src="assets/img/hero-texture-1280.jpg" alt="" width="1280" height="818" fetchpriority="low" decoding="async">
+    <img src="assets/img/wallpaper-rosa.jpg" alt="" width="1920" height="1080" fetchpriority="low" decoding="async">
   </picture>
   <div class="wrap wide">
-    <figure class="hero-bar">
-      <picture>
-        <source srcset="assets/img/analyzer-bar-en-960.webp 960w, assets/img/analyzer-bar-en-1920.webp 1920w" sizes="(max-width:1440px) 100vw, 1440px" type="image/webp">
-        <img src="assets/img/analyzer-bar-en-1920.jpg" srcset="assets/img/analyzer-bar-en-960.jpg 960w, assets/img/analyzer-bar-en-1920.jpg 1920w" sizes="(max-width:1440px) 100vw, 1440px" width="1920" height="64" alt="Sirius top bar while music plays: workspaces on the left, spectrum analyzer in the center, status and clock on the right" fetchpriority="high" decoding="async">
-      </picture>
-    </figure>
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="label">Hyprland shell · Quickshell · QML</p>
@@ -74,7 +67,7 @@
         <p class="lede">A Hyprland shell with a professional audio analyzer in the bar, a wallpaper-driven theme, one central menu.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#install">Install Sirius</a>
-          <a class="btn btn-secondary" href="#analyzer-video">See it running</a>
+          <a class="btn btn-secondary" href="#analyzer">See the analyzer</a>
         </div>
         <p class="facts-line">Free and complete · GPL-3.0 · 8 languages</p>
       </div>
@@ -83,14 +76,6 @@
         <figcaption>The desktop, on the wallpaper that generated this theme.</figcaption>
       </figure>
     </div>
-    <figure class="video-scene" id="analyzer-video">
-      <video controls muted loop playsinline preload="none" poster="assets/img/analyzer-poster.jpg" width="1920" height="920" aria-label="Video: Sirius analyzer in the top bar while music plays, spectrum, LUFS and true-peak readouts changing">
-        <source src="assets/video/analyzer.webm" type="video/webm">
-        <source src="assets/video/analyzer.mp4" type="video/mp4">
-        <img src="assets/img/analyzer-poster.jpg" alt="Sirius analyzer with LUFS and true-peak readouts" width="1920" height="920" loading="lazy">
-      </video>
-      <figcaption>Recorded on a real machine: spectrum, LUFS and true peak changing with the music.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -102,7 +87,7 @@
       <p class="lede">96-band spectrum from 20 Hz to 20 kHz at 60 FPS. Precision meters only: EBU R128 loudness and true peak. Click it and it expands into the Sirius Player.</p>
     </div>
     <dl class="specs">
-      <div><dt>20 Hz – 20 kHz</dt><dd>hover: frequency + note</dd></div>
+      <div><dt>20 Hz to 20 kHz</dt><dd>hover: frequency + note</dd></div>
       <div><dt>EBU R128</dt><dd>momentary, short-term, integrated</dd></div>
       <div><dt>True peak</dt><dd>real dBTP, not sample peak</dd></div>
       <div><dt>96 bands</dt><dd>60 FPS, hover for frequency and note</dd></div>
@@ -181,48 +166,22 @@
   <div class="system-grid">
     <div><h3>Task manager</h3><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>: grouped, searchable, sortable; critical processes protected.</p></div>
     <div><h3>Capture</h3><p>Fullscreen, region and window screenshots, annotation, and screen recording, starting with the Print key.</p></div>
-    <div><h3>Keyboard-first</h3><p>Editable shortcuts, workspaces 1–10, launcher for apps and commands.</p></div>
+    <div><h3>Keyboard-first</h3><p>Editable shortcuts, workspaces 1 to 10, launcher for apps and commands.</p></div>
   </div>
-  <figure class="scene capture-scene">
-    <picture>
-      <source srcset="assets/img/system-en-560.webp 560w, assets/img/system-en-1056.webp 1056w" sizes="(max-width:960px) 92vw, 640px" type="image/webp">
-      <img src="assets/img/system-en-1056.jpg" srcset="assets/img/system-en-560.jpg 560w, assets/img/system-en-1056.jpg 1056w" sizes="(max-width:960px) 92vw, 640px" width="1056" height="700" loading="lazy" decoding="async" alt="Sirius system telemetry panel in English">
-    </picture>
-    <figcaption>Telemetry, in English.</figcaption>
-  </figure>
 </section>
 
 <section class="section wrap reveal" id="install" aria-labelledby="install-title">
-  <div class="beta-panel">
+  <div class="install-panel">
     <p class="label">06. Install</p>
     <h2 id="install-title">Download Sirius.</h2>
     <p class="lede">Download Sirius from GitHub, or install it from your terminal:</p>
-    <div class="beta-grid">
-      <div>
-        <h3>Requirements</h3>
-        <table class="req"><tbody>
-          <tr><th scope="row">Compositor</th><td>Hyprland</td></tr>
-          <tr><th scope="row">Shell</th><td>Quickshell 0.3.x</td></tr>
-          <tr><th scope="row">Audio &amp; theme</th><td>PipeWire, ffmpeg, cava, matugen</td></tr>
-        </tbody></table>
-      </div>
-      <div>
-        <h3>Install</h3>
-        <pre><code>git clone https://github.com/LooksToSirius/Sirius-Shell.git
+    <pre><code>git clone https://github.com/LooksToSirius/Sirius-Shell.git
 cd Sirius-Shell
 ./install.sh
 python3 scripts/doctor.py
 qs -n -c sirius-shell</code></pre>
-        <ul class="beta-list">
-          <li>Free and complete. No paid tier, no locked features.</li>
-          <li>The installer never asks for a password and never installs system packages. It backs up any previous install and reports honestly what is missing.</li>
-          <li>First run walks you through language, theme, bar, analyzer, desktop and sounds, every choice applied live. Nothing is final.</li>
-          <li>Known limits documented, including multi-monitor support implemented but not yet proven on real multi-monitor hardware.</li>
-        </ul>
-        <p><a class="btn btn-primary" href="https://github.com/LooksToSirius/Sirius-Shell">Get Sirius on GitHub</a></p>
-        <p class="micro">Community on <a href="https://discord.gg/nSwua24WVe">Discord</a>. Donations are voluntary: <a href="https://ko-fi.com/E4W22DED6G">Ko-fi</a>.</p>
-      </div>
-    </div>
+    <p><a class="btn btn-primary" href="https://github.com/LooksToSirius/Sirius-Shell">Get Sirius on GitHub</a></p>
+    <p class="micro">Free and complete. Community on <a href="https://discord.gg/nSwua24WVe">Discord</a>. Donations are voluntary: <a href="https://ko-fi.com/E4W22DED6G">Ko-fi</a>.</p>
   </div>
 </section>
 
@@ -233,8 +192,7 @@ qs -n -c sirius-shell</code></pre>
   </div>
   <div class="faq">
     <details open><summary>Can I download Sirius today?</summary><p>Yes. Clone the repository and run the installer above. Sirius is free and complete under GPL-3.0.</p></details>
-    <details><summary>What do I need to run it?</summary><p>Hyprland, Quickshell 0.3.x, PipeWire, ffmpeg, cava and matugen.</p></details>
-    <details><summary>Is the analyzer a real measurement?</summary><p>Yes: 20 Hz–20 kHz spectrum; LUFS (EBU R128) and true peak computed by ffmpeg.</p></details>
+    <details><summary>Is the analyzer a real measurement?</summary><p>Yes: 20 Hz to 20 kHz spectrum; LUFS (EBU R128) and true peak computed by ffmpeg.</p></details>
     <details><summary>Which languages?</summary><p>English, Portuguese, Spanish, French, German, Italian, Japanese, Mandarin.</p></details>
     <details><summary>First run?</summary><p>A welcome assistant walks you through language, theme, bar, analyzer, desktop and sounds, every choice applied live. Skip it and conservative defaults work.</p></details>
     <details><summary>Is it open source?</summary><p>Yes, GPL-3.0. Issues and pull requests are welcome on GitHub.</p></details>
